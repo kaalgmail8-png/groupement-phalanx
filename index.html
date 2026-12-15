@@ -3,162 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bannière — Groupement Phalanx</title>
+  <title>Groupement Phalanx</title>
   <!-- Chargement de Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chargement des polices Google Fonts (Inter + Cinzel & Rajdhani pour le style tactique/spartiate) -->
+  <!-- Police Inter : sobre, lisible et moderne -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            phalanx: {
-              dark: '#0c0e11',
-              panel: '#13161b',
-              red: '#9b221e',
-              redGlow: '#c92e29',
-              bronze: '#a88d59',
-              bronzeLight: '#cbb17d',
-              cream: '#e6e4df',
-              blue: '#1e3a8a',
-            }
+            bgMain: '#0E1013',
+            cardBg: '#16191E',
+            cardBorder: '#282C34',
+            accentRed: '#9E2A2B',
+            accentRedHover: '#B53334',
+            textMain: '#F3F4F6',
+            textMuted: '#9CA3AF',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Cinzel', 'serif'],
-            tactical: ['Rajdhani', 'sans-serif'],
           }
         }
       }
     }
   </script>
-
-  <style>
-    /* Grille tactique en arrière-plan */
-    .tactical-grid {
-      background-color: #0c0e11;
-      background-image: 
-        radial-gradient(circle at 50% 50%, rgba(155, 34, 30, 0.16) 0%, rgba(12, 14, 17, 0.95) 75%),
-        linear-gradient(to right, rgba(168, 141, 89, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(168, 141, 89, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
-    }
-
-    /* Motif carbone subtil dans l'encadré */
-    .carbon-panel {
-      background: linear-gradient(145deg, rgba(22, 26, 32, 0.94) 0%, rgba(12, 14, 17, 0.98) 100%);
-      box-shadow: 
-        0 20px 50px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(230, 228, 223, 0.12),
-        0 0 35px rgba(155, 34, 30, 0.22);
-    }
-
-    /* Effet métallique sur le titre principal */
-    .metallic-text {
-      background: linear-gradient(180deg, #ffffff 0%, #e6e4df 55%, #a88d59 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
-    }
-  </style>
 </head>
-<body class="bg-[#08090b] text-phalanx-cream font-sans min-h-screen flex flex-col justify-between selection:bg-phalanx-red selection:text-white">
+<body class="bg-bgMain text-textMain font-sans min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 antialiased selection:bg-accentRed selection:text-white">
 
-  <!-- En-tête discret de prévisualisation -->
-  <header class="w-full border-b border-white/10 bg-[#0c0e11]/90 backdrop-blur-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
-      <span class="w-2.5 h-2.5 rounded-full bg-phalanx-red animate-pulse"></span>
-      <span class="font-tactical uppercase tracking-widest text-sm text-phalanx-bronzeLight font-bold">
-        Aperçu Bannière Web • Identité Phalanx
-      </span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button id="toggleEditorBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-2 cursor-pointer">
-        <svg class="w-4 h-4 text-phalanx-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-        </svg>
-        Personnaliser
-      </button>
-    </div>
-  </header>
-
-  <!-- Zone principale contenant la bannière -->
-  <main class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 w-full">
-    
-    <!-- BANNIÈRE PRINCIPALE -->
-    <section id="phalanxBanner" aria-label="Bannière du serveur Groupement Phalanx" class="relative w-full max-w-5xl rounded-2xl overflow-hidden tactical-grid border border-phalanx-red/60 shadow-2xl py-12 px-5 sm:py-16 sm:px-12 flex items-center justify-center">
-      
-      <!-- Liseré tricolore discret en haut de la bannière (clin d'œil au panache du casque) -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 flex opacity-90">
-        <div class="w-1/3 bg-[#1d3b8b]"></div>
-        <div class="w-1/3 bg-[#e6e4df]"></div>
-        <div class="w-1/3 bg-[#9b221e]"></div>
-      </div>
-
-      <!-- Lueur centrale d'ambiance -->
-      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] bg-phalanx-red/20 blur-[95px] rounded-full"></div>
-      <div class="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[420px] h-[200px] bg-phalanx-bronze/15 blur-[85px] rounded-full"></div>
-
-      <!-- Filigrane bouclier & chevron (Lambda spartiate) en arrière-plan -->
-      <svg class="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 text-phalanx-bronze/[0.06]" viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="6" />
-        <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" />
-        <path d="M55 135 L100 65 L145 135" stroke="currentColor" stroke-width="14" stroke-linecap="square" />
+  <!-- Bouton discret en haut à droite pour éditer le texte avant mise en ligne -->
+  <div class="fixed top-4 right-4 z-30">
+    <button id="toggleEditorBtn" type="button" title="Modifier le nom ou le lien" class="p-2.5 rounded-lg bg-cardBg/80 hover:bg-cardBg border border-cardBorder text-textMuted hover:text-textMain transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
       </svg>
+    </button>
+  </div>
 
-      <!-- ENCADRÉ CENTRAL STYLISÉ -->
-      <div class="relative z-10 w-full max-w-2xl carbon-panel rounded-xl border border-phalanx-bronze/40 p-6 sm:p-10 text-center transition-all duration-300">
+  <!-- BANNIÈRE PRINCIPALE SOBRE -->
+  <main class="w-full max-w-4xl">
+    <section aria-label="Bannière Groupement Phalanx" class="relative w-full bg-[#121418] border border-cardBorder rounded-xl py-12 px-5 sm:py-16 sm:px-10 flex items-center justify-center shadow-xl">
+      
+      <!-- Fin liseré rouge bordeaux en haut de la bannière -->
+      <div class="absolute top-0 left-0 right-0 h-[3px] bg-accentRed rounded-t-xl"></div>
+
+      <!-- ENCADRÉ CENTRAL ÉPURÉ -->
+      <div class="w-full max-w-xl bg-cardBg border border-cardBorder rounded-lg px-6 py-8 sm:px-10 sm:py-10 text-center shadow-lg">
         
-        <!-- Coins tactiques métalliques / rouges -->
-        <span class="absolute -top-1 -left-1 w-6 h-6 border-t-2 border-l-2 border-phalanx-red rounded-tl-md"></span>
-        <span class="absolute -top-1 -right-1 w-6 h-6 border-t-2 border-r-2 border-phalanx-red rounded-tr-md"></span>
-        <span class="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-phalanx-red rounded-bl-md"></span>
-        <span class="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-phalanx-red rounded-br-md"></span>
-
-        <!-- Sur-titre tactique -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-phalanx-red/15 border border-phalanx-red/40 mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-phalanx-bronzeLight"></span>
-          <span class="font-tactical text-xs sm:text-sm uppercase tracking-[0.25em] text-phalanx-bronzeLight font-bold">
-            Tactique • Discipline • Force
-          </span>
-        </div>
-
         <!-- NOM DU SERVEUR -->
-        <h1 id="serverNameDisplay" class="font-display font-black uppercase text-3xl sm:text-5xl md:text-[3.35rem] tracking-wider leading-tight metallic-text">
+        <h1 id="serverNameDisplay" class="text-2xl sm:text-4xl font-extrabold uppercase tracking-[0.12em] text-textMain">
           GROUPEMENT PHALANX
         </h1>
 
-        <!-- Séparateur décoratif bronze & rouge avec chevron central -->
-        <div class="flex items-center justify-center gap-3 my-5">
-          <div class="h-[1px] flex-1 max-w-[110px] bg-gradient-to-r from-transparent via-phalanx-bronze/60 to-phalanx-red"></div>
-          <svg class="w-5 h-5 text-phalanx-red" viewBox="0 0 24 24" fill="none">
-            <path d="M5 17L12 7L19 17" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <div class="h-[1px] flex-1 max-w-[110px] bg-gradient-to-l from-transparent via-phalanx-bronze/60 to-phalanx-red"></div>
-        </div>
+        <!-- Ligne de séparation fine avec touche rouge bordeaux -->
+        <div class="w-16 h-[2px] bg-accentRed mx-auto my-5 rounded-full"></div>
 
-        <!-- LIEN DISCORD EN DESSOUS DU NOM -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-2">
-          <div class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#0a0c0f]/90 border border-phalanx-bronze/40 shadow-inner max-w-full">
-            <!-- Icône officielle Discord en SVG -->
-            <svg class="w-6 h-6 text-[#5865F2] shrink-0" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true">
+        <!-- BLOC DISCORD EN DESSOUS DU NOM -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-bgMain border border-cardBorder max-w-full">
+            <!-- Icône Discord -->
+            <svg class="w-5 h-5 text-[#5865F2] shrink-0" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true">
               <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
             </svg>
             
-            <span id="discordLinkDisplay" class="font-tactical text-lg sm:text-xl font-bold tracking-wider text-phalanx-cream truncate">
-              discord.gg/phalanx
+            <span id="discordLinkDisplay" class="text-sm sm:text-base font-medium text-textMain tracking-wide truncate">
+              discord.gg/groupement-phalanx
             </span>
           </div>
 
-          <!-- Bouton Copier le lien Discord -->
-          <button id="copyDiscordBtn" type="button" class="px-4 py-3 rounded-xl bg-phalanx-red hover:bg-phalanx-redGlow active:scale-95 text-white font-tactical font-bold uppercase tracking-wider text-sm sm:text-base transition shadow-lg shadow-phalanx-red/30 flex items-center gap-2 cursor-pointer">
-            <svg id="copyIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
+          <button id="copyDiscordBtn" type="button" class="px-4 py-2.5 rounded-lg bg-accentRed hover:bg-accentRedHover active:scale-[0.98] text-white text-sm font-medium transition cursor-pointer">
             <span id="copyBtnText">Copier</span>
           </button>
         </div>
@@ -166,131 +82,114 @@
       </div>
     </section>
 
-    <!-- PANNEAU DE PERSONNALISATION RAPIDE (Masqué par défaut, activable en 1 clic) -->
-    <section id="editorPanel" class="hidden w-full max-w-3xl mt-6 bg-[#13161b] border border-phalanx-bronze/30 rounded-2xl p-5 sm:p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="font-tactical uppercase tracking-wider text-lg font-bold text-phalanx-bronzeLight">
-          Personnalisation rapide de la bannière
-        </h2>
-        <span class="text-xs text-white/50">Mise à jour en direct</span>
-      </div>
-
+    <!-- PANNEAU D'ÉDITION DISCRET (Masqué par défaut) -->
+    <section id="editorPanel" class="hidden mt-4 bg-cardBg border border-cardBorder rounded-xl p-5 shadow-lg">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label for="serverNameInput" class="block text-xs uppercase tracking-wider text-white/70 mb-1.5 font-semibold">
+          <label for="serverNameInput" class="block text-xs font-medium text-textMuted mb-1.5">
             Nom du serveur
           </label>
-          <input id="serverNameInput" type="text" value="GROUPEMENT PHALANX" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0e11] border border-white/15 focus:border-phalanx-bronze focus:outline-none text-sm text-phalanx-cream font-medium" />
+          <input id="serverNameInput" type="text" value="GROUPEMENT PHALANX" class="w-full px-3 py-2 rounded-lg bg-bgMain border border-cardBorder focus:border-accentRed focus:outline-none text-sm text-textMain" />
         </div>
 
         <div>
-          <label for="discordLinkInput" class="block text-xs uppercase tracking-wider text-white/70 mb-1.5 font-semibold">
-            Lien ou invitation Discord
+          <label for="discordLinkInput" class="block text-xs font-medium text-textMuted mb-1.5">
+            Lien Discord
           </label>
-          <input id="discordLinkInput" type="text" value="discord.gg/phalanx" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0e11] border border-white/15 focus:border-phalanx-bronze focus:outline-none text-sm text-phalanx-cream font-medium" />
+          <input id="discordLinkInput" type="text" value="discord.gg/groupement-phalanx" class="w-full px-3 py-2 rounded-lg bg-bgMain border border-cardBorder focus:border-accentRed focus:outline-none text-sm text-textMain" />
         </div>
       </div>
 
-      <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-xs text-white/60">
-          Vous pouvez copier le code HTML complet ci-contre pour l'intégrer sur votre site.
-        </p>
-        <button id="copyHtmlCodeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-phalanx-bronze/20 hover:bg-phalanx-bronze/30 border border-phalanx-bronze/50 text-phalanx-bronzeLight text-xs font-bold uppercase tracking-wider transition cursor-pointer">
-          Copier le code HTML
+      <div class="mt-4 pt-3 border-t border-cardBorder flex items-center justify-between gap-3">
+        <span class="text-xs text-textMuted">Modifiez le texte puis téléchargez ou copiez votre fichier <strong>index.html</strong>.</span>
+        <button id="downloadHtmlBtn" type="button" class="px-3.5 py-2 rounded-lg bg-bgMain hover:bg-cardBorder border border-cardBorder text-xs font-medium text-textMain transition cursor-pointer shrink-0">
+          Télécharger index.html
         </button>
       </div>
     </section>
-
   </main>
 
-  <!-- Notification flottante (Message box remplaçant alert()) -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#161a20] border border-phalanx-bronze text-phalanx-cream px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
-    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-    <span id="toastMessage" class="text-sm font-medium">Lien copié dans le presse-papiers !</span>
+  <!-- Notification discrète -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-200 bg-cardBg border border-cardBorder text-textMain px-4 py-2.5 rounded-lg shadow-xl text-sm">
+    <span id="toastMessage">Lien copié</span>
   </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Éléments DOM
       const toggleEditorBtn = document.getElementById('toggleEditorBtn');
       const editorPanel = document.getElementById('editorPanel');
-      
       const serverNameInput = document.getElementById('serverNameInput');
       const serverNameDisplay = document.getElementById('serverNameDisplay');
-      
       const discordLinkInput = document.getElementById('discordLinkInput');
       const discordLinkDisplay = document.getElementById('discordLinkDisplay');
-      
       const copyDiscordBtn = document.getElementById('copyDiscordBtn');
       const copyBtnText = document.getElementById('copyBtnText');
-      const copyHtmlCodeBtn = document.getElementById('copyHtmlCodeBtn');
-      
+      const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
       const toastNotification = document.getElementById('toastNotification');
       const toastMessage = document.getElementById('toastMessage');
       let toastTimeout;
 
-      // Fonction d'affichage de notification non-bloquante
       function showToast(message) {
         toastMessage.textContent = message;
-        toastNotification.classList.remove('translate-y-20', 'opacity-0');
+        toastNotification.classList.remove('translate-y-16', 'opacity-0');
         toastNotification.classList.add('translate-y-0', 'opacity-100');
-        
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
-          toastNotification.classList.add('translate-y-20', 'opacity-0');
+          toastNotification.classList.add('translate-y-16', 'opacity-0');
           toastNotification.classList.remove('translate-y-0', 'opacity-100');
-        }, 2800);
+        }, 2500);
       }
 
-      // Fonction sécurisée de copie dans le presse-papiers (compatible iframe)
-      function copyTextToClipboard(text, successMsg) {
+      function copyText(text) {
         try {
-          const tempInput = document.createElement('textarea');
-          tempInput.value = text;
-          tempInput.style.position = 'fixed';
-          tempInput.style.left = '-9999px';
-          document.body.appendChild(tempInput);
-          tempInput.select();
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
           document.execCommand('copy');
-          document.body.removeChild(tempInput);
-          showToast(successMsg);
-        } catch (err) {
-          showToast("Impossible de copier automatiquement.");
+          document.body.removeChild(temp);
+          showToast('Lien Discord copié');
+        } catch (e) {
+          showToast('Copie impossible');
         }
       }
 
-      // Afficher / Masquer le panneau de personnalisation
       toggleEditorBtn.addEventListener('click', () => {
         editorPanel.classList.toggle('hidden');
       });
 
-      // Mise à jour en direct du nom du serveur
       serverNameInput.addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        serverNameDisplay.textContent = val || 'GROUPEMENT PHALANX';
+        serverNameDisplay.textContent = e.target.value.trim() || 'GROUPEMENT PHALANX';
       });
 
-      // Mise à jour en direct du lien Discord
       discordLinkInput.addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        discordLinkDisplay.textContent = val || 'discord.gg/phalanx';
+        discordLinkDisplay.textContent = e.target.value.trim() || 'discord.gg/groupement-phalanx';
       });
 
-      // Copier l'invitation Discord
       copyDiscordBtn.addEventListener('click', () => {
-        const currentLink = discordLinkDisplay.textContent.trim();
-        copyTextToClipboard(currentLink, `Invitation "${currentLink}" copiée !`);
-        
-        copyBtnText.textContent = 'Copié !';
+        copyText(discordLinkDisplay.textContent.trim());
+        copyBtnText.textContent = 'Copié';
         setTimeout(() => {
           copyBtnText.textContent = 'Copier';
-        }, 2000);
+        }, 1800);
       });
 
-      // Copier le code HTML complet de la page
-      copyHtmlCodeBtn.addEventListener('click', () => {
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        copyTextToClipboard(fullHtml, 'Code HTML complet copié dans le presse-papiers !');
+      // Permet de télécharger directement le fichier index.html prêt pour GitHub
+      downloadHtmlBtn.addEventListener('click', () => {
+        editorPanel.classList.add('hidden');
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Fichier index.html téléchargé');
       });
     });
   </script>
